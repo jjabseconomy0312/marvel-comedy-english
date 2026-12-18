@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F6F7F9">
+<title>마블·코미디 영어</title>
+<style>
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --body:#333840; --quiet:#5E646D; --faint:#8A9099;
+  --key:#111214; --on-key:#FFFFFF;
+  --line:#E5E7EB;
+  --r-card:20px; --r-in:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --body:#D6DAE1; --quiet:#BCC1CB; --faint:#8E94A0;
+    --key:#F4F5F7; --on-key:#111214;
+    --line:rgb(255 255 255 / .12);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, sans-serif;
+  font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word;
+  -webkit-tap-highlight-color:transparent;
+  font-size:15px; line-height:1.45;
+}
+button{font-family:inherit; color:inherit; cursor:pointer}
+img{display:block}
+a{color:inherit}
+#app{
+  max-width:720px; margin:0 auto;
+  padding:14px 14px calc(28px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:14px;
+}
+/* ---------- header ---------- */
+header.top{display:flex; flex-direction:column; gap:6px; padding:4px 2px 0}
+.brand{display:flex; align-items:center; gap:8px}
+.brand .mic{font-size:24px; line-height:1}
+.brand h1{margin:0; font-size:23px; font-weight:800; letter-spacing:-.02em; line-height:1.15}
+.brand .who{font-size:12.5px; font-weight:600; color:var(--quiet); margin-left:2px; white-space:nowrap}
+.tag{margin:0; font-size:12.5px; color:var(--quiet)}
+.speakers{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px}
+.spk{
+  display:inline-flex; align-items:center; gap:6px;
+  border:none; border-radius:999px; padding:8px 12px; min-height:38px;
+  background:var(--fill); font-size:13px; font-weight:600;
+  transition:transform .12s ease-out, background-color .15s ease-out;
+}
+.spk:active{transform:scale(.97)}
+.spk .fl{font-size:15px; line-height:1}
+.spk .sub{font-weight:500; color:var(--quiet); font-size:11.5px}
+.spk.on{background:var(--key); color:var(--on-key)}
+.spk.on .sub{color:var(--on-key); opacity:.72}
+.spk.soon{background:transparent; box-shadow:inset 0 0 0 1.2px var(--line); color:var(--quiet)}
+.spk.soon .sub{color:var(--faint)}
+/* ---------- section head ---------- */
+.sechead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; padding:0 2px 6px}
+.sechead h2{margin:0; font-size:15px; font-weight:700; letter-spacing:-.01em}
+.sechead .count{font-size:12px; color:var(--quiet); font-weight:500}
+/* ---------- episode list ---------- */
+.eplist{
+  display:flex; gap:10px; overflow-x:auto; padding:2px 2px 6px;
+  scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.eplist::-webkit-scrollbar{display:none}
+.epcard{
+  flex:0 0 auto; width:170px; scroll-snap-align:start;
+  border:none; border-radius:16px; background:var(--card);
+  padding:8px; text-align:left; display:flex; flex-direction:column; gap:6px;
+  transition:transform .12s ease-out, box-shadow .15s ease-out;
+}
+.epcard:active{transform:scale(.97)}
+.epcard.on{box-shadow:inset 0 0 0 2px var(--key)}
+.epcard img{width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:10px; background:var(--fill)}
+.epcard .t{font-size:12.5px; font-weight:600; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.6em}
+.epcard .m{font-size:11.5px; color:var(--quiet); font-weight:500}
+.epcard .m b{color:var(--text); font-weight:700}
+/* ---------- sticky stage : video + live subtitle + transport ---------- */
+.stage{
+  position:sticky; top:0; z-index:30;
+  margin:0 -14px; padding:8px 14px 10px;
+  background:var(--ground);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 6px 14px -14px rgb(0 0 0 / .35);
+}
+.stageIn{display:flex; flex-direction:column; gap:8px}
+.videoBox{
+  position:relative; border-radius:14px; overflow:hidden;
+  background:#000; width:100%;
+}
+.videoBox video{
+  display:block; width:100%; aspect-ratio:16/9; max-height:42vh;
+  object-fit:contain; background:#000;
+}
+/* live subtitle, attached over the bottom of the video */
+.cap{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:22px 12px 9px;
+  background:linear-gradient(to top, rgb(0 0 0 / .88) 0%, rgb(0 0 0 / .74) 62%, rgb(0 0 0 / 0) 100%);
+  color:#fff; display:flex; flex-direction:column; gap:3px;
+  pointer-events:none;
+}
+.capTop{font-size:10.5px; font-weight:600; color:rgb(255 255 255 / .78); display:flex; justify-content:space-between; gap:8px}
+.cap-en{font-size:15.5px; line-height:1.34; font-weight:650; letter-spacing:-.01em; text-wrap:pretty; text-shadow:0 1px 2px rgb(0 0 0 / .55)}
+.cap-ko{font-size:12.5px; line-height:1.4; color:rgb(255 255 255 / .88); text-shadow:0 1px 2px rgb(0 0 0 / .55)}
+.listen-row{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:650}
+.listen-dot{width:9px; height:9px; border-radius:50%; background:#fff; flex:none; animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.listen-hint{font-size:12px; color:rgb(255 255 255 / .75)}
+.w{border-bottom:1.5px dotted var(--quiet); padding-bottom:1px}
+sup.star{font-size:.6em; font-weight:800; margin-left:1px; vertical-align:super; line-height:0}
+/* segmented controls */
+.seg{display:flex; gap:4px; background:var(--fill); border-radius:999px; padding:4px}
+.seg button{
+  flex:1 1 0; min-height:44px; border:none; background:transparent; border-radius:999px;
+  font-size:13px; font-weight:650; color:var(--quiet); padding:0 6px; white-space:nowrap;
+  transition:transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15; gap:1px;
+}
+.seg button small{font-size:10.5px; font-weight:500; opacity:.8}
+.seg button:active{transform:scale(.97)}
+.seg button[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.seg button[aria-pressed="true"] small{opacity:.75}
+/* seek */
+.seekrow{display:flex; align-items:center; gap:10px}
+input[type=range]#seek{
+  -webkit-appearance:none; appearance:none; flex:1 1 auto; min-width:0; height:28px; background:transparent; margin:0;
+}
+input[type=range]#seek::-webkit-slider-runnable-track{height:4px; border-radius:2px; background:var(--fill)}
+input[type=range]#seek::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none; width:20px; height:20px; border-radius:50%; background:var(--key);
+  margin-top:-8px; border:2px solid var(--card);
+}
+input[type=range]#seek::-moz-range-track{height:4px; border-radius:2px; background:var(--fill)}
+input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:50%; background:var(--key); border:2px solid var(--card)}
+.time{font-size:12px; color:var(--quiet); font-weight:600; white-space:nowrap}
+/* controls */
+.ctrls{display:flex; gap:8px}
+.btn{
+  min-height:46px; border:none; border-radius:14px; padding:0 12px;
+  background:var(--fill); font-size:13.5px; font-weight:700; color:var(--text);
+  transition:transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn.key{flex:1 1 auto; background:var(--key); color:var(--on-key); font-size:15px}
+.btn.on{background:var(--key); color:var(--on-key)}
+/* info card */
+.card{background:var(--card); border-radius:var(--r-card); padding:14px; display:flex; flex-direction:column; gap:12px}
+.epnow{display:flex; gap:10px; align-items:center; min-width:0}
+.epnow img{width:96px; height:54px; object-fit:cover; border-radius:10px; flex:none; background:var(--fill)}
+.epnow .meta{min-width:0; display:flex; flex-direction:column; gap:3px}
+.epnow .pill{align-self:flex-start; font-size:11.5px; font-weight:600; background:var(--fill); color:var(--quiet); padding:3px 8px; border-radius:999px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.epnow h2{margin:0; font-size:14.5px; font-weight:700; line-height:1.3; letter-spacing:-.01em; text-wrap:balance}
+.epnow .quiet{font-size:11.5px; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.row2{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.row2 .seg{flex:0 1 186px}
+.yt{font-size:12.5px; font-weight:600; color:var(--quiet); text-decoration:none; padding:12px 4px; min-height:44px; display:inline-flex; align-items:center; gap:4px}
+.yt:active{opacity:.6}
+.about{margin:0; font-size:12px; color:var(--quiet); line-height:1.5}
+/* ---------- script ---------- */
+.scriptlist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px}
+.srow{
+  background:var(--card); border-radius:18px; padding:16px 16px 10px;
+  display:flex; flex-direction:column;
+  transition:box-shadow .15s ease-out, background-color .15s ease-out;
+  scroll-margin-top: 330px;
+  cursor:pointer;
+}
+.srow.on{box-shadow:inset 0 0 0 2.5px var(--key)}
+.stext{min-width:0}
+.sen{margin:0; font-size:19px; line-height:1.5; font-weight:620; letter-spacing:-.005em; color:var(--text)}
+.ko{margin:8px 0 0; font-size:16.5px; color:var(--body); line-height:1.6; font-weight:480}
+.notes{margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); display:flex; flex-direction:column; gap:6px}
+.note{margin:0; font-size:15px; line-height:1.55; color:var(--body); padding-left:16px; text-indent:-16px}
+.note .star{font-weight:800; color:var(--text); margin-right:5px; font-size:16px; line-height:1}
+.note b{color:var(--text); font-weight:750}
+.smeta{margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px}
+.stime{
+  display:inline-flex; align-items:center; gap:4px; min-height:44px;
+  font-size:13.5px; font-weight:700; color:var(--quiet); font-variant-numeric:tabular-nums;
+}
+.stime .tri{font-size:9px; line-height:1}
+.sloop{
+  border:none; border-radius:12px; background:var(--fill); color:var(--text);
+  min-height:44px; padding:0 14px; font-size:13.5px; font-weight:700;
+  transition:transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  display:inline-flex; align-items:center; justify-content:center; gap:4px;
+}
+.sloop:active{transform:scale(.97)}
+.sloop[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.syt{
+  font-size:13.5px; font-weight:600; color:var(--quiet); text-decoration:none;
+  min-height:44px; display:inline-flex; align-items:center; padding:0 6px;
+}
+.syt:active{opacity:.6}
+/* wide */
+@media (min-width:760px){
+  html[data-wide] #app{max-width:760px; padding-top:24px; gap:18px}
+  html[data-wide] .epcard{width:196px}
+  html[data-wide] .cap-en{font-size:17.5px}
+  html[data-wide] .sen{font-size:21px}
+  html[data-wide] .ko{font-size:17.5px}
+  html[data-wide] .note{font-size:16px}
+  html[data-wide] .stage{padding-top:10px}
+  html[data-wide] .stageIn{max-width:580px; margin:0 auto}
+  html[data-wide] .srow{scroll-margin-top: 460px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <span class="mic" aria-hidden="true">🎤</span>
+      <h1>마블·코미디 영어</h1><span class="who" id="whoLabel"></span>
+    </div>
+    <p class="tag">유튜브 원본 영상으로 듣기 · 자막 · 문장 반복 · 표현 해설까지</p>
+    <div class="speakers" id="speakers" aria-label="장르 선택"></div>
+  </header>
+
+  <section aria-label="에피소드 선택">
+    <div class="sechead"><h2>에피소드</h2><span class="count" id="epCount"></span></div>
+    <div class="eplist" id="epList"></div>
+  </section>
+
+  <div class="stage" id="stage">
+    <div class="stageIn">
+      <div class="videoBox">
+        <video id="video" playsinline webkit-playsinline preload="metadata"></video>
+        <div class="cap" id="capBox" aria-live="polite"></div>
+      </div>
+      <div class="seekrow">
+        <input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="재생 위치">
+        <span class="time" id="time">0:00 / 0:00</span>
+      </div>
+      <div class="ctrls">
+        <button type="button" class="btn key" id="btnPlay">▶ 재생</button>
+        <button type="button" class="btn" id="btnCur">↺ 현재 문장</button>
+        <button type="button" class="btn" id="btnLoop" aria-pressed="false">반복</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="card" aria-label="에피소드 정보와 자막 모드">
+    <div class="epnow">
+      <img id="epThumb" alt="" width="96" height="54">
+      <div class="meta">
+        <span class="pill" id="epTopic"></span>
+        <h2 id="epKo"></h2>
+        <span class="quiet" id="epMeta"></span>
+      </div>
+    </div>
+
+    <div class="seg" id="modeSeg" role="group" aria-label="자막 모드">
+      <button type="button" data-mode="listen" aria-pressed="false">듣기<small>자막 숨김</small></button>
+      <button type="button" data-mode="en" aria-pressed="false">영어 자막</button>
+      <button type="button" data-mode="both" aria-pressed="false">영 + 한</button>
+    </div>
+
+    <div class="row2">
+      <div class="seg" id="speedSeg" role="group" aria-label="재생 속도">
+        <button type="button" data-sp="0.8" aria-pressed="false">0.8x</button>
+        <button type="button" data-sp="1" aria-pressed="false">1.0x</button>
+        <button type="button" data-sp="1.2" aria-pressed="false">1.2x</button>
+      </div>
+      <a class="yt" id="ytLink" href="#" target="_blank" rel="noopener">유튜브 원본 ↗</a>
+    </div>
+
+    <p class="about" id="about"></p>
+  </section>
+
+  <section aria-label="스크립트">
+    <div class="sechead"><h2>스크립트</h2><span class="count">문장을 누르면 그 문장부터 재생 · * = 표현 해설</span></div>
+    <ol class="scriptlist" id="scriptList"></ol>
+  </section>
+</div>
+
+<script src="data.js"></script>
+<script src="data/ep_pHTTQ_gI76k.js"></script>
+<script src="data/ep_0UGuPvrsG3E.js"></script>
+<script src="data/ep_TcBRePwOPPI.js"></script>
+<script src="data/ep_UeYDI4wdjQw.js"></script>
+<script src="data/ep_t9p6N3PUyWc.js"></script>
+<script src="data/ep_q1LYZyDKOfY.js"></script>
+<script src="data/ep_mrlHd7JfLyU.js"></script>
+<script src="data/ep_Vd2ykvqJ_LM.js"></script>
+<script src="data/ep_sTjHLlBknwM.js"></script>
+<script src="data/ep_v4JhrYRlh_o.js"></script>
+<script src="data/ep_zfyU30zrHHI.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(sel){ return document.querySelector(sel); };
+  var video = $("#video");
+  video.preservesPitch = true;
+  try { video.webkitPreservesPitch = true; } catch(e){}
+
+  var GENRES = window.CE_GENRES || [{ id: "marvel", icon: "🦸", name: "마블", sub: "어벤져스 인터뷰", pill: "어벤져스 배우들 편" }];
+  var EPS = (window.CE_EPISODES || []).slice().sort(function(a,b){ return b.views - a.views; });
+  function genreOf(ep){ return (ep && ep.genre) || GENRES[0].id; }
+  function epsOf(g){ return EPS.filter(function(e){ return genreOf(e) === g; }); }
+  var curGenre = localStorage.getItem("ce.genre") || GENRES[0].id;
+  if (!GENRES.some(function(g){ return g.id === curGenre; })) curGenre = GENRES[0].id;
+  var cur = null;
+  var curIdx = 0;
+  var target = null;      // sentence index being played alone / looped, or null for continuous play
+  var loopOn = false;     // global sentence loop toggle
+  var rowLoop = null;     // per-row loop index, or null
+  var subMode = localStorage.getItem("ce.mode") || "both";
+  if (subMode !== "listen" && subMode !== "en" && subMode !== "both") subMode = "both";
+  var speed = parseFloat(localStorage.getItem("ce.speed") || "1");
+  if (!(speed === 0.8 || speed === 1 || speed === 1.2)) speed = 1;
+  var savedEp = localStorage.getItem("ce.ep");
+  var dragging = false;
+  var pendingSeek = null;   // seek requested before the audio metadata has loaded
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  // 문장 안의 {표현}은 *로 표시하고, 노트에만 있고 표시되지 않은 표현도 문장에서 찾아 *를 붙인다.
+  function enHtml(st){
+    var en = String(st.en || "");
+    var starred = [];
+    var marked = en.replace(/\{([^{}]+)\}/g, function(_, w){
+      starred.push(w.toLowerCase());
+      return "\u0001" + w + "\u0002";
+    });
+    (st.notes || []).forEach(function(n){
+      var w = String((n && n[0]) || "").trim();
+      if (!w) return;
+      if (starred.indexOf(w.toLowerCase()) >= 0) return;
+      if (starred.indexOf((w + "s").toLowerCase()) >= 0) return;
+      if (/[~\[\]()*+?.\\^$|]/.test(w)) return;
+      var core = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      var m = null, mw = w;
+      var tries = [w, w + "s"];
+      for (var k = 0; k < tries.length && !m; k++) {
+        var re = new RegExp("(^|[^A-Za-z])(" + core + (k ? "s" : "") + ")(?![A-Za-z])", "i");
+        m = re.exec(marked);
+        if (m) mw = m[2];
+      }
+      if (m) {
+        var at = m.index + m[1].length;
+        var inside = marked.lastIndexOf("\u0001", at) > marked.lastIndexOf("\u0002", at);
+        if (!inside) {
+          marked = marked.slice(0, at) + "\u0001" + mw + "\u0002" + marked.slice(at + mw.length);
+          starred.push(w.toLowerCase());
+        }
+      }
+    });
+    return esc(marked)
+      .replace(/\u0001/g, '<span class="w">')
+      .replace(/\u0002/g, '<sup class="star">*</sup></span>');
+  }
+  function fmt(t){
+    if (!isFinite(t) || t < 0) t = 0;
+    var m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function fmtViews(v){
+    if (v >= 10000000) return (v / 100000000 >= 1 ? (v / 100000000).toFixed(1).replace(/\.0$/, "") + "억" : Math.round(v / 10000).toLocaleString("ko-KR") + "만");
+    if (v >= 10000) return Math.round(v / 10000).toLocaleString("ko-KR") + "만";
+    return v.toLocaleString("ko-KR");
+  }
+  function fmtDur(sec){
+    var m = Math.floor(sec / 60), s = Math.round(sec % 60);
+    return m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function ytAt(ep, st){
+    return "https://youtu.be/" + encodeURIComponent(ep.id) + "?t=" + Math.max(0, Math.floor((ep.ytOffset || 0) + st.s));
+  }
+  /* ---------- genres ---------- */
+  function renderGenres(){
+    var box = $("#speakers");
+    box.innerHTML = "";
+    GENRES.forEach(function(g){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "spk" + (g.id === curGenre ? " on" : "");
+      b.dataset.genre = g.id;
+      b.setAttribute("aria-pressed", g.id === curGenre ? "true" : "false");
+      b.innerHTML = '<span class="fl" aria-hidden="true">' + esc(g.icon) + '</span><span>' + esc(g.name) +
+        '</span><span class="sub">' + esc(g.sub) + '</span>';
+      b.title = g.blurb || "";
+      b.addEventListener("click", function(){ selectGenre(g.id); });
+      box.appendChild(b);
+    });
+  }
+  function selectGenre(id){
+    if (id === curGenre) return;
+    curGenre = id;
+    try { localStorage.setItem("ce.genre", id); } catch(e){}
+    renderGenres();
+    var list = epsOf(id);
+    if (list.length) selectEpisode(list[0].id, true);
+    else { renderEpList(); }
+  }
+
+  /* ---------- episode list ---------- */
+  function renderEpList(){
+    var list = epsOf(curGenre);
+    $("#epCount").textContent = list.length + "개 · 조회수 높은 순";
+    var box = $("#epList");
+    box.innerHTML = "";
+    list.forEach(function(ep){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "epcard" + (cur && ep.id === cur.id ? " on" : "");
+      b.dataset.ep = ep.id;
+      b.innerHTML = '<img src="' + esc(ep.thumb) + '" alt="" loading="lazy">' +
+        '<span class="t">' + esc(ep.koTitle) + '</span>' +
+        '<span class="m"><b>조회 ' + esc(fmtViews(ep.views)) + '</b> · ' + esc(fmtDur(ep.duration)) + '</span>';
+      b.addEventListener("click", function(){ selectEpisode(ep.id, true); });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- select episode ---------- */
+  function selectEpisode(id, isUser){
+    var ep = EPS.filter(function(e){ return e.id === id; })[0] || EPS[0];
+    if (!ep) return;
+    cur = ep;
+    curGenre = genreOf(ep);
+    try { localStorage.setItem("ce.genre", curGenre); } catch(e){}
+    var gObj = GENRES.filter(function(g){ return g.id === curGenre; })[0];
+    $("#whoLabel").textContent = gObj ? (gObj.pill || gObj.sub || "") : "";
+    renderGenres();
+    video.pause();
+    video.src = ep.video;
+    video.poster = ep.thumb;
+    try { video.load(); } catch(e){}
+    video.playbackRate = speed;
+    curIdx = 0; target = null; loopOn = false; rowLoop = null;
+    $("#epThumb").src = ep.thumb;
+    $("#epThumb").alt = ep.koTitle;
+    $("#epTopic").textContent = ep.topic;
+    $("#epKo").textContent = ep.koTitle;
+    $("#epMeta").textContent = ep.show + " · " + ep.date.replace(/-/g, ".") + " · 조회수 " + ep.views.toLocaleString("ko-KR");
+    $("#about").textContent = ep.about;
+    $("#ytLink").href = ep.youtube;
+    $("#time").textContent = "0:00 / " + fmtDur(ep.duration);
+    var seek = $("#seek");
+    seek.max = ep.duration; seek.value = 0;
+    if (isUser) {
+      try { localStorage.setItem("ce.ep", ep.id); } catch(e){}
+    }
+    renderEpList();
+    syncButtons();
+    renderSub();
+    renderScript();
+  }
+
+  /* ---------- live subtitle (caption box under the video) ---------- */
+  function renderSub(){
+    if (!cur) return;
+    var box = $("#capBox");
+    var S = cur.sentences;
+    var i = Math.max(0, Math.min(S.length - 1, curIdx));
+    var newKey = cur.id + "|" + i + "|" + subMode;
+    if (box.dataset.key === newKey) return;
+    box.dataset.key = newKey;
+    if (subMode === "listen") {
+      box.innerHTML = '<div class="capTop"><span>문장 ' + (i + 1) + " / " + S.length + '</span><span>듣기 모드</span></div>' +
+        '<div class="listen-row"><span class="listen-dot" aria-hidden="true"></span>자막 숨김 — 먼저 귀로만 들어 보세요</div>' +
+        '<div class="listen-hint">영어 자막으로 보고 싶으면 아래 <b>영어 자막</b> 버튼을 누르세요.</div>';
+      return;
+    }
+    var st = S[i];
+    var html = '<div class="capTop"><span>문장 ' + (i + 1) + " / " + S.length + '</span><span>' + (subMode === "en" ? "English" : "English + 한국어") + '</span></div>';
+    html += '<div class="cap-en">' + enHtml(st) + '</div>';
+    if (subMode === "both") html += '<div class="cap-ko">' + esc(st.ko) + '</div>';
+    box.innerHTML = html;
+  }
+
+  function renderMode(){
+    var btns = document.querySelectorAll("#modeSeg button");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].setAttribute("aria-pressed", btns[k].dataset.mode === subMode ? "true" : "false");
+    }
+  }
+
+  /* ---------- script list ---------- */
+  function renderScript(){
+    var list = $("#scriptList");
+    list.innerHTML = "";
+    if (!cur) return;
+    cur.sentences.forEach(function(st, i){
+      var li = document.createElement("li");
+      li.className = "srow" + (i === curIdx ? " on" : "");
+      li.dataset.i = i;
+      var notes = "";
+      if (st.notes && st.notes.length) {
+        notes = '<div class="notes">' + st.notes.map(function(n){
+          return '<p class="note"><span class="star">*</span><b>' + esc(n[0]) + '</b> — ' + esc(n[1]) + '</p>';
+        }).join("") + '</div>';
+      }
+      li.innerHTML =
+        '<div class="stext"><p class="sen">' + enHtml(st) + '</p>' +
+          '<p class="ko">' + esc(st.ko) + '</p>' + notes +
+          '<div class="smeta">' +
+            '<span class="stime" title="이 문장부터 재생"><span class="tri" aria-hidden="true">▶</span>' + fmt(st.s) + '</span>' +
+            '<button type="button" class="sloop" aria-pressed="false" aria-label="이 문장 반복">↻ 반복</button>' +
+            '<a class="syt" href="' + esc(ytAt(cur, st)) + '" target="_blank" rel="noopener">유튜브 ' + fmt(st.s) + '부터 ↗</a>' +
+          '</div>' +
+        '</div>';
+      list.appendChild(li);
+    });
+    syncRowLoop();
+  }
+
+  function setActiveRow(i){
+    var list = $("#scriptList");
+    var rows = list.children;
+    for (var k = 0; k < rows.length; k++) {
+      if (k === i) rows[k].classList.add("on"); else rows[k].classList.remove("on");
+    }
+  }
+  function syncRowLoop(){
+    var rows = document.querySelectorAll("#scriptList .srow");
+    for (var k = 0; k < rows.length; k++) {
+      var b = rows[k].querySelector(".sloop");
+      if (b) b.setAttribute("aria-pressed", rowLoop === k ? "true" : "false");
+    }
+  }
+
+  /* ---------- playback helpers ---------- */
+  function findIdx(t){
+    if (!cur) return 0;
+    var S = cur.sentences;
+    for (var i = S.length - 1; i >= 0; i--) {
+      if (t + 0.05 >= S[i].s) return i;
+    }
+    return 0;
+  }
+  function play(){
+    var p = video.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  function syncButtons(){
+    $("#btnPlay").textContent = video.paused ? "▶ 재생" : "❚❚ 일시정지";
+    $("#btnLoop").setAttribute("aria-pressed", loopOn ? "true" : "false");
+    $("#btnLoop").classList.toggle("on", loopOn);
+    var spb = document.querySelectorAll("#speedSeg button");
+    for (var k = 0; k < spb.length; k++) spb[k].setAttribute("aria-pressed", parseFloat(spb[k].dataset.sp) === speed ? "true" : "false");
+  }
+  function jumpTo(t){
+    if (video.readyState >= 1) {
+      pendingSeek = null;
+      try { video.currentTime = t; } catch(e){}
+    } else {
+      pendingSeek = t;
+    }
+  }
+  function playSentence(i){
+    if (!cur) return;
+    var S = cur.sentences;
+    i = Math.max(0, Math.min(S.length - 1, i));
+    if (rowLoop !== null) rowLoop = i;
+    target = i;
+    curIdx = i;
+    jumpTo(S[i].s);
+    play();
+    renderSub(); setActiveRow(i); syncRowLoop(); syncButtons();
+  }
+  function replayCurrent(){
+    playSentence(curIdx);
+  }
+  function toggleLoop(){
+    loopOn = !loopOn;
+    if (loopOn) {
+      if (cur) {
+        target = curIdx;
+        jumpTo(cur.sentences[curIdx].s);
+        play();
+      }
+    } else {
+      if (rowLoop === null) target = null;
+    }
+    syncButtons();
+  }
+  function toggleRowLoop(i){
+    if (!cur) return;
+    if (rowLoop === i) {
+      rowLoop = null;
+      target = null;
+    } else {
+      rowLoop = i;
+      loopOn = false;
+      target = i;
+      curIdx = i;
+      jumpTo(cur.sentences[i].s);
+      play();
+    }
+    renderSub(); setActiveRow(curIdx); syncRowLoop(); syncButtons();
+  }
+
+  /* ---------- progress tick ---------- */
+  var lastUi = "";
+  function tick(){
+    if (cur && pendingSeek !== null && video.readyState < 1) {
+      // 아직 메타데이터가 없어 원하는 위치로 옮기지 못한 상태: 문장 포인터를 되돌리지 않고 기다린다.
+      requestAnimationFrame(tick);
+      return;
+    }
+    if (cur) {
+      var t = video.currentTime || 0;
+      var dur = isFinite(video.duration) && video.duration > 0 ? video.duration : cur.duration;
+      var i = findIdx(t);
+      if (i !== curIdx && rowLoop === null) {
+        curIdx = i;
+        if (loopOn) target = curIdx;
+        renderSub(); setActiveRow(i);
+      }
+      // sentence end handling
+      if (rowLoop !== null) {
+        var se = cur.sentences[rowLoop];
+        if (t >= se.e - 0.05) { video.currentTime = se.s; }
+      } else if (loopOn) {
+        var ti = target != null ? target : curIdx;
+        var sl = cur.sentences[ti];
+        if (t >= sl.e - 0.05) { video.currentTime = sl.s; }
+      } else if (target !== null && !video.paused) {
+        var st = cur.sentences[target];
+        if (t >= st.e - 0.04) {
+          video.pause();
+          target = null;
+          curIdx = findIdx(video.currentTime);
+          syncButtons();
+        }
+      }
+      if (!dragging) {
+        var seek = $("#seek");
+        if (seek.max !== String(dur) && isFinite(dur) && dur > 0) seek.max = dur;
+        seek.value = t;
+      }
+      var ts = fmt(t) + " / " + fmtDur(Math.round(dur));
+      if (ts !== lastUi) { lastUi = ts; $("#time").textContent = ts; }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- events ---------- */
+  $("#modeSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-mode]");
+    if (!b) return;
+    subMode = b.dataset.mode;
+    try { localStorage.setItem("ce.mode", subMode); } catch(err){}
+    $("#capBox").dataset.key = "";
+    renderMode(); renderSub();
+  });
+  $("#speedSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-sp]");
+    if (!b) return;
+    speed = parseFloat(b.dataset.sp);
+    video.playbackRate = speed;
+    try { localStorage.setItem("ce.speed", String(speed)); } catch(err){}
+    syncButtons();
+  });
+  $("#btnPlay").addEventListener("click", function(){
+    if (video.paused) {
+      if (video.ended || (isFinite(video.duration) && video.currentTime >= video.duration - 0.1)) {
+        video.currentTime = 0; curIdx = 0; target = null; rowLoop = null;
+      }
+      if (loopOn) target = curIdx;
+      play();
+    } else {
+      video.pause();
+    }
+    syncButtons();
+    setTimeout(syncButtons, 60);
+  });
+  $("#btnCur").addEventListener("click", function(){ replayCurrent(); syncButtons(); });
+  $("#btnLoop").addEventListener("click", function(){ toggleLoop(); });
+
+  $("#seek").addEventListener("input", function(){
+    dragging = true;
+    if (!cur) return;
+    var v = parseFloat(this.value) || 0;
+    jumpTo(v);
+    var i = findIdx(v);
+    curIdx = i;
+    if (rowLoop !== null) { rowLoop = null; syncRowLoop(); }
+    target = loopOn ? curIdx : null;
+    $("#capBox").dataset.key = "";
+    renderSub(); setActiveRow(i);
+    $("#time").textContent = fmt(v) + " / " + fmtDur(cur.duration);
+  });
+  $("#seek").addEventListener("change", function(){ dragging = false; });
+
+  $("#scriptList").addEventListener("click", function(e){
+    var row = e.target.closest(".srow");
+    if (!row) return;
+    if (e.target.closest(".syt")) return;      // external YouTube link
+    var i = parseInt(row.dataset.i, 10);
+    if (e.target.closest(".sloop")) { toggleRowLoop(i); return; }
+    playSentence(i);
+  });
+
+  video.addEventListener("play", syncButtons);
+  video.addEventListener("pause", syncButtons);
+  video.addEventListener("ended", function(){ target = null; syncButtons(); });
+  video.addEventListener("error", function(){
+    var box = $("#capBox");
+    box.dataset.key = "";
+    box.innerHTML = '<div class="capTop"><span>영상 오류</span></div>' +
+      '<div class="listen-row">이 기기에서 영상을 재생하지 못했어요. 아래 유튜브 원본 링크로 볼 수 있어요.</div>';
+  });
+  video.addEventListener("loadedmetadata", function(){
+    if (cur && isFinite(video.duration) && video.duration > 0) $("#seek").max = video.duration;
+    if (pendingSeek !== null) {
+      var t = pendingSeek;
+      pendingSeek = null;
+      try { video.currentTime = t; } catch(e){}
+      if (!video.paused) play();
+    }
+  });
+
+  /* ---------- init ---------- */
+  renderMode();
+  syncButtons();
+  var initEp = (savedEp && EPS.filter(function(e){ return e.id === savedEp; })[0]) || null;
+  if (initEp) curGenre = genreOf(initEp);
+  if (!initEp) initEp = epsOf(curGenre)[0] || EPS[0] || null;
+  renderGenres();
+  selectEpisode(initEp && initEp.id, false);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
