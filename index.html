@@ -202,6 +202,35 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
   min-height:44px; display:inline-flex; align-items:center; padding:0 6px;
 }
 .syt:active{opacity:.6}
+/* ---------- 유명인터뷰 (세로 9:16 쇼츠) ---------- */
+#legacyView, #famousView, #famousListWrap, #famousDetailWrap{display:flex; flex-direction:column; gap:14px}
+#legacyView[hidden], #famousView[hidden], #famousListWrap[hidden], #famousDetailWrap[hidden]{display:none}
+.fgrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:14px 12px}
+.fitem{
+  border:none; background:transparent; padding:0; text-align:left;
+  display:flex; flex-direction:column; gap:5px; min-width:0;
+  transition:transform .12s ease-out;
+}
+.fitem:active{transform:scale(.98)}
+.fitem img{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; border-radius:14px; background:var(--fill)}
+.fitem .fspk{font-size:14px; font-weight:700; line-height:1.3; letter-spacing:-.01em}
+.fitem .fsub{font-size:11.5px; color:var(--quiet); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fbar{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
+.fback{
+  border:none; border-radius:12px; background:var(--fill); color:var(--text);
+  min-height:44px; padding:0 14px; font-size:13.5px; font-weight:700; flex:none;
+  transition:transform .12s ease-out;
+}
+.fback:active{transform:scale(.97)}
+.fbarq{font-size:12px; color:var(--quiet); font-weight:600; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.fplayer{margin:0 -14px; background:#000}
+.fplayer video{display:block; width:100%; aspect-ratio:9/16; object-fit:contain; background:#000}
+.fctrl{display:flex; flex-direction:column; gap:8px}
+.finfo .epnow img{width:54px; height:96px; object-fit:cover; border-radius:10px}
+.finfo .frow{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
+.finfo .spkline{font-size:13px; font-weight:650; color:var(--body); line-height:1.4; min-width:0}
+.finfo .spkline b{font-weight:750; color:var(--text)}
+.finfo .spkline .en{display:block; font-size:11.5px; color:var(--quiet); font-weight:500}
 /* wide */
 @media (min-width:760px){
   html[data-wide] #app{max-width:760px; padding-top:24px; gap:18px}
@@ -213,6 +242,9 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
   html[data-wide] .stage{padding-top:10px}
   html[data-wide] .stageIn{max-width:580px; margin:0 auto}
   html[data-wide] .srow{scroll-margin-top: 460px}
+  html[data-wide] .fplayer{margin:0; border-radius:18px; overflow:hidden}
+  html[data-wide] .fplayer video{max-height:74vh; width:auto; max-width:100%; margin:0 auto}
+  html[data-wide] .fctrl{max-width:580px; margin:0 auto; width:100%}
 }
 </style>
 </head>
@@ -227,6 +259,58 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
     <div class="speakers" id="speakers" aria-label="장르 선택"></div>
   </header>
 
+  <section id="famousView" aria-label="유명인터뷰" hidden>
+    <div id="famousListWrap">
+      <div class="sechead"><h2>유명인터뷰</h2><span class="count" id="fCount"></span></div>
+      <div class="fgrid" id="fList"></div>
+    </div>
+
+    <div id="famousDetailWrap" hidden>
+      <div class="fbar">
+        <button type="button" class="fback" id="fBack">← 목록</button>
+        <span class="fbarq" id="fBarMeta"></span>
+      </div>
+
+      <div class="fplayer">
+        <video id="fVideo" playsinline webkit-playsinline preload="metadata"></video>
+      </div>
+
+      <div class="fctrl">
+        <div class="seekrow">
+          <input id="fSeek" type="range" min="0" max="1" step="0.05" value="0" aria-label="재생 위치">
+          <span class="time" id="fTime">0:00 / 0:00</span>
+        </div>
+        <div class="ctrls">
+          <button type="button" class="btn key" id="fPlay">▶ 재생</button>
+          <button type="button" class="btn" id="fCurBtn">↺ 현재 문장</button>
+          <button type="button" class="btn" id="fLoopBtn" aria-pressed="false">반복</button>
+        </div>
+      </div>
+
+      <section class="card finfo" aria-label="유명인터뷰 정보">
+        <div class="epnow">
+          <img id="fThumb" alt="" width="54" height="96">
+          <div class="meta">
+            <span class="pill" id="fTopic"></span>
+            <h2 id="fTitle"></h2>
+            <span class="quiet" id="fMeta"></span>
+          </div>
+        </div>
+        <div class="frow">
+          <span class="spkline"><b id="fSpeakerKo"></b><span class="en" id="fSpeakerEn"></span></span>
+          <a class="yt" id="fYtLink" href="#" target="_blank" rel="noopener">유튜브 원본 ↗</a>
+        </div>
+        <p class="about" id="fAbout"></p>
+      </section>
+
+      <section aria-label="영어 원문과 한국어 해석">
+        <div class="sechead"><h2>영어 원문 · 한국어 해석 · *표현 해설</h2></div>
+        <ol class="scriptlist" id="fScript"></ol>
+      </section>
+    </div>
+  </section>
+
+  <div id="legacyView">
   <section aria-label="에피소드 선택">
     <div class="sechead"><h2>에피소드</h2><span class="count" id="epCount"></span></div>
     <div class="eplist" id="epList"></div>
@@ -282,9 +366,11 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
     <div class="sechead"><h2>스크립트</h2><span class="count">문장을 누르면 그 문장부터 재생 · * = 표현 해설</span></div>
     <ol class="scriptlist" id="scriptList"></ol>
   </section>
+  </div>
 </div>
 
 <script src="data.js"></script>
+<script src="data/famous.js"></script>
 <script src="data/ep_pHTTQ_gI76k.js"></script>
 <script src="data/ep_0UGuPvrsG3E.js"></script>
 <script src="data/ep_TcBRePwOPPI.js"></script>
@@ -308,8 +394,18 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
   var EPS = (window.CE_EPISODES || []).slice().sort(function(a,b){ return b.views - a.views; });
   function genreOf(ep){ return (ep && ep.genre) || GENRES[0].id; }
   function epsOf(g){ return EPS.filter(function(e){ return genreOf(e) === g; }); }
+  /* 유명인터뷰: 해외 명사 유튜브 쇼츠(data/famous.js). 마블·코미디(EPS)와 따로 관리한다. */
+  var FAMOUS_ID = "famous";
+  var FAMOUS = (window.CE_FAMOUS || []).slice();
   var curGenre = localStorage.getItem("ce.genre") || GENRES[0].id;
   if (!GENRES.some(function(g){ return g.id === curGenre; })) curGenre = GENRES[0].id;
+  // 유명인터뷰 탭이 새 첫 탭으로 생기면서, 업데이트 후 처음 한 번은 예전 저장 탭과 무관하게 유명인터뷰로 연다.
+  try {
+    if (!localStorage.getItem("ce.famousFirst")) {
+      localStorage.setItem("ce.famousFirst", "1");
+      if (FAMOUS.length) { curGenre = FAMOUS_ID; localStorage.setItem("ce.genre", FAMOUS_ID); }
+    }
+  } catch(e){}
   var cur = null;
   var curIdx = 0;
   var target = null;      // sentence index being played alone / looped, or null for continuous play
@@ -402,9 +498,214 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
     curGenre = id;
     try { localStorage.setItem("ce.genre", id); } catch(e){}
     renderGenres();
+    applyGenreView();
+    if (id === FAMOUS_ID) {
+      video.pause();
+      $("#whoLabel").textContent = "유명인터뷰";
+      showFamousDetail(false);
+      renderFamousList();
+      if (!fcur && FAMOUS.length) selectFamous(FAMOUS[0].id, false);
+      return;
+    }
+    fVideo.pause();
     var list = epsOf(id);
     if (list.length) selectEpisode(list[0].id, true);
     else { renderEpList(); }
+  }
+  function applyGenreView(){
+    var fam = curGenre === FAMOUS_ID;
+    $("#famousView").hidden = !fam;
+    $("#legacyView").hidden = fam;
+  }
+
+  /* ================= 유명인터뷰 (세로 9:16 쇼츠) ================= */
+  var fVideo = $("#fVideo");
+  try { fVideo.preservesPitch = true; fVideo.webkitPreservesPitch = true; } catch(e){}
+  var fcur = null;
+  var fidx = 0;            // 지금 재생 중인 문장
+  var ftarget = null;      // 한 문장만 재생/반복 중인 인덱스, null 이면 연속 재생
+  var floop = false;       // 문장 반복 토글
+  var frowLoop = null;     // 문장별 반복
+  var fpendingSeek = null;
+  var fdragging = false;
+  var fLastUi = "";
+
+  function fYtAt(ep, st){
+    return "https://youtu.be/" + encodeURIComponent(ep.ytId || "") + "?t=" + Math.max(0, Math.floor((ep.clipStart || 0) + st.s));
+  }
+  function renderFamousList(){
+    var box = $("#fList");
+    if (!box) return;
+    $("#fCount").textContent = FAMOUS.length + "편 · 최신순";
+    box.innerHTML = "";
+    FAMOUS.forEach(function(ep){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "fitem";
+      b.dataset.fep = ep.id;
+      b.innerHTML = '<img src="' + esc(ep.thumb) + '" alt="" loading="lazy">' +
+        '<span class="fspk">' + esc(ep.speaker) + '</span>' +
+        '<span class="fsub">' + esc(ep.topic) + ' · ' + esc(fmtDur(Math.round(ep.duration))) + '</span>';
+      b.addEventListener("click", function(){ openFamous(ep.id); });
+      box.appendChild(b);
+    });
+  }
+  function showFamousDetail(on){
+    $("#famousListWrap").hidden = on;
+    $("#famousDetailWrap").hidden = !on;
+    if (on) {
+      try {
+        var el = $("#famousDetailWrap");
+        var y = el.getBoundingClientRect().top + (window.pageYOffset || 0) - 8;
+        window.scrollTo(0, Math.max(0, y));
+      } catch(e){}
+    }
+    else { fVideo.pause(); }
+  }
+  function openFamous(id){
+    var ep = FAMOUS.filter(function(e){ return e.id === id; })[0];
+    if (!ep) return;
+    selectFamous(ep.id, true);
+    showFamousDetail(true);
+  }
+  function selectFamous(id, isUser){
+    var ep = FAMOUS.filter(function(e){ return e.id === id; })[0] || FAMOUS[0];
+    if (!ep) return;
+    fcur = ep;
+    fVideo.pause();
+    fVideo.src = ep.video;
+    fVideo.poster = ep.thumb;
+    try { fVideo.load(); } catch(e){}
+    fidx = 0; ftarget = null; floop = false; frowLoop = null; fpendingSeek = null;
+    $("#whoLabel").textContent = "유명인터뷰";
+    $("#fThumb").src = ep.thumb;
+    $("#fTopic").textContent = ep.topic;
+    $("#fTitle").textContent = ep.title;
+    $("#fMeta").textContent = "출처 " + ep.source + " · " + ep.date.replace(/-/g, ".") + " · " + fmtDur(Math.round(ep.duration));
+    $("#fSpeakerKo").textContent = ep.speaker;
+    $("#fSpeakerEn").textContent = ep.speakerEn || "";
+    $("#fAbout").textContent = ep.about;
+    $("#fYtLink").href = ep.youtube;
+    $("#fBarMeta").textContent = ep.speaker + " · " + ep.source;
+    $("#fTime").textContent = "0:00 / " + fmtDur(Math.round(ep.duration));
+    var seek = $("#fSeek");
+    seek.max = ep.duration; seek.value = 0;
+    if (isUser) { try { localStorage.setItem("ce.fcur", ep.id); } catch(e){} }
+    fSyncButtons();
+    renderFamousScript();
+    fSetActiveRow(fidx);
+  }
+  function renderFamousScript(){
+    var list = $("#fScript");
+    list.innerHTML = "";
+    if (!fcur) return;
+    fcur.sentences.forEach(function(st, i){
+      var li = document.createElement("li");
+      li.className = "srow" + (i === fidx ? " on" : "");
+      li.dataset.fi = i;
+      var notes = "";
+      if (st.notes && st.notes.length) {
+        notes = '<div class="notes">' + st.notes.map(function(n){
+          return '<p class="note"><span class="star">*</span><b>' + esc(n[0]) + '</b> — ' + esc(n[1]) + '</p>';
+        }).join("") + '</div>';
+      }
+      li.innerHTML = '<div class="stext"><p class="sen">' + enHtml(st) + '</p>' +
+        '<p class="ko">' + esc(st.ko) + '</p>' + notes +
+        '<div class="smeta">' +
+          '<span class="stime" title="이 문장부터 재생"><span class="tri" aria-hidden="true">▶</span>' + fmt(st.s) + '</span>' +
+          '<button type="button" class="sloop" aria-pressed="' + (frowLoop === i ? "true" : "false") + '" aria-label="이 문장 반복">↻ 반복</button>' +
+          '<a class="syt" href="' + esc(fYtAt(fcur, st)) + '" target="_blank" rel="noopener">유튜브 ' + fmt((fcur.clipStart || 0) + st.s) + '부터 ↗</a>' +
+        '</div></div>';
+      list.appendChild(li);
+    });
+  }
+  function fSetActiveRow(i){
+    var rows = document.querySelectorAll("#fScript .srow");
+    for (var k = 0; k < rows.length; k++) {
+      if (k === i) rows[k].classList.add("on"); else rows[k].classList.remove("on");
+    }
+  }
+  function fSyncRowLoop(){
+    var rows = document.querySelectorAll("#fScript .srow");
+    for (var k = 0; k < rows.length; k++) {
+      var b = rows[k].querySelector(".sloop");
+      if (b) b.setAttribute("aria-pressed", frowLoop === k ? "true" : "false");
+    }
+  }
+  function fFindIdx(t){
+    if (!fcur) return 0;
+    var S = fcur.sentences;
+    for (var i = S.length - 1; i >= 0; i--) { if (t + 0.05 >= S[i].s) return i; }
+    return 0;
+  }
+  function fPlay(){ var p = fVideo.play(); if (p && p.catch) p.catch(function(){}); }
+  function fSyncButtons(){
+    $("#fPlay").textContent = fVideo.paused ? "▶ 재생" : "❚❚ 일시정지";
+    $("#fLoopBtn").setAttribute("aria-pressed", floop ? "true" : "false");
+    $("#fLoopBtn").classList.toggle("on", floop);
+  }
+  function fJumpTo(t){
+    if (fVideo.readyState >= 1) { fpendingSeek = null; try { fVideo.currentTime = t; } catch(e){} }
+    else { fpendingSeek = t; }
+  }
+  function fPlaySentence(i){
+    if (!fcur) return;
+    var S = fcur.sentences;
+    i = Math.max(0, Math.min(S.length - 1, i));
+    if (frowLoop !== null) frowLoop = i;
+    ftarget = i; fidx = i;
+    fJumpTo(S[i].s);
+    fPlay();
+    fSetActiveRow(i); fSyncRowLoop(); fSyncButtons();
+  }
+  function fToggleLoop(){
+    floop = !floop;
+    if (floop) {
+      if (fcur) { ftarget = fidx; fJumpTo(fcur.sentences[fidx].s); fPlay(); }
+    } else if (frowLoop === null) { ftarget = null; }
+    fSyncButtons();
+  }
+  function fToggleRowLoop(i){
+    if (!fcur) return;
+    if (frowLoop === i) { frowLoop = null; ftarget = null; }
+    else { frowLoop = i; floop = false; ftarget = i; fidx = i; fJumpTo(fcur.sentences[i].s); fPlay(); }
+    fSetActiveRow(fidx); fSyncRowLoop(); fSyncButtons();
+  }
+  function ftick(){
+    if (fcur && fpendingSeek !== null && fVideo.readyState < 1) { requestAnimationFrame(ftick); return; }
+    if (fcur) {
+      var t = fVideo.currentTime || 0;
+      var dur = isFinite(fVideo.duration) && fVideo.duration > 0 ? fVideo.duration : fcur.duration;
+      var i = fFindIdx(t);
+      if (i !== fidx && frowLoop === null) {
+        fidx = i;
+        if (floop) ftarget = fidx;
+        fSetActiveRow(i);
+      }
+      if (frowLoop !== null) {
+        var se = fcur.sentences[frowLoop];
+        if (t >= se.e - 0.05) fVideo.currentTime = se.s;
+      } else if (floop) {
+        var ti = ftarget != null ? ftarget : fidx;
+        var sl = fcur.sentences[ti];
+        if (t >= sl.e - 0.05) fVideo.currentTime = sl.s;
+      } else if (ftarget !== null && !fVideo.paused) {
+        var st = fcur.sentences[ftarget];
+        if (t >= st.e - 0.04) {
+          fVideo.pause(); ftarget = null;
+          fidx = fFindIdx(fVideo.currentTime);
+          fSyncButtons();
+        }
+      }
+      if (!fdragging) {
+        var seek = $("#fSeek");
+        if (seek.max !== String(dur) && isFinite(dur) && dur > 0) seek.max = dur;
+        seek.value = t;
+      }
+      var ts = fmt(t) + " / " + fmtDur(Math.round(dur));
+      if (ts !== fLastUi) { fLastUi = ts; $("#fTime").textContent = ts; }
+    }
+    requestAnimationFrame(ftick);
   }
 
   /* ---------- episode list ---------- */
@@ -726,15 +1027,80 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
     }
   });
 
+  /* ---------- 유명인터뷰 events ---------- */
+  $("#fPlay").addEventListener("click", function(){
+    if (fVideo.paused) {
+      if (fVideo.ended || (isFinite(fVideo.duration) && fVideo.currentTime >= fVideo.duration - 0.1)) {
+        fVideo.currentTime = 0; fidx = 0; ftarget = null; frowLoop = null; fSyncRowLoop(); fSetActiveRow(0);
+      }
+      if (floop) ftarget = fidx;
+      fPlay();
+    } else { fVideo.pause(); }
+    fSyncButtons();
+    setTimeout(fSyncButtons, 60);
+  });
+  $("#fCurBtn").addEventListener("click", function(){ fPlaySentence(fidx); });
+  $("#fLoopBtn").addEventListener("click", function(){ fToggleLoop(); });
+  $("#fSeek").addEventListener("input", function(){
+    fdragging = true;
+    if (!fcur) return;
+    var v = parseFloat(this.value) || 0;
+    fJumpTo(v);
+    var i = fFindIdx(v);
+    fidx = i;
+    if (frowLoop !== null) { frowLoop = null; fSyncRowLoop(); }
+    ftarget = floop ? fidx : null;
+    fSetActiveRow(i);
+    $("#fTime").textContent = fmt(v) + " / " + fmtDur(Math.round(fcur.duration));
+  });
+  $("#fSeek").addEventListener("change", function(){ fdragging = false; });
+  $("#fScript").addEventListener("click", function(e){
+    var row = e.target.closest(".srow");
+    if (!row) return;
+    if (e.target.closest(".syt")) return;
+    var i = parseInt(row.dataset.fi, 10);
+    if (e.target.closest(".sloop")) { fToggleRowLoop(i); return; }
+    fPlaySentence(i);
+  });
+  $("#fBack").addEventListener("click", function(){ showFamousDetail(false); renderFamousList(); try { window.scrollTo(0, 0); } catch(e){} });
+  fVideo.addEventListener("play", fSyncButtons);
+  fVideo.addEventListener("pause", fSyncButtons);
+  fVideo.addEventListener("ended", function(){ ftarget = null; fSyncButtons(); });
+  fVideo.addEventListener("error", function(){
+    $("#fAbout").textContent = "이 기기에서 영상을 재생하지 못했어요. 위의 유튜브 원본 링크로 볼 수 있어요.";
+  });
+  fVideo.addEventListener("loadedmetadata", function(){
+    if (fcur && isFinite(fVideo.duration) && fVideo.duration > 0) $("#fSeek").max = fVideo.duration;
+    if (fpendingSeek !== null) {
+      var t = fpendingSeek;
+      fpendingSeek = null;
+      try { fVideo.currentTime = t; } catch(e){}
+      if (!fVideo.paused) fPlay();
+    }
+  });
+
   /* ---------- init ---------- */
   renderMode();
   syncButtons();
-  var initEp = (savedEp && EPS.filter(function(e){ return e.id === savedEp; })[0]) || null;
-  if (initEp) curGenre = genreOf(initEp);
-  if (!initEp) initEp = epsOf(curGenre)[0] || EPS[0] || null;
   renderGenres();
-  selectEpisode(initEp && initEp.id, false);
+  applyGenreView();
+  if (curGenre === FAMOUS_ID && FAMOUS.length) {
+    renderFamousList();
+    var savedF = null;
+    try { savedF = localStorage.getItem("ce.fcur"); } catch(e){}
+    var fInit = (savedF && FAMOUS.filter(function(e){ return e.id === savedF; })[0]) || FAMOUS[0];
+    selectFamous(fInit.id, false);
+    showFamousDetail(false);
+  } else {
+    var initEp = (savedEp && EPS.filter(function(e){ return e.id === savedEp; })[0]) || null;
+    if (initEp) curGenre = genreOf(initEp);
+    if (!initEp) initEp = epsOf(curGenre)[0] || EPS[0] || null;
+    applyGenreView();
+    renderGenres();
+    selectEpisode(initEp && initEp.id, false);
+  }
   requestAnimationFrame(tick);
+  requestAnimationFrame(ftick);
 })();
 </script>
 </body>

@@ -1,8 +1,17 @@
 // 마블·코미디 영어 — 장르(모음) 목록.
+// 첫 번째 장르 `famous`(유명인터뷰)는 data/famous.js 의 해외 명사 유튜브 쇼츠(세로 9:16)다.
 // 새 장르를 추가하려면 genres 배열에 항목을 넣고,
 // 그 장르의 에피소드 파일(data/ep_<영상id>.js)에 genre: "<장르 id>" 를 적은 뒤
 // index.html 에 <script> 한 줄을 추가하면 된다.
 window.CE_GENRES = [
+  {
+    id: "famous",
+    icon: "🎬",
+    name: "유명인터뷰",
+    sub: "",
+    pill: "유명인터뷰",
+    blurb: "세계적인 명사의 유튜브 쇼츠 — 영어 원문·한국어 해석·*표현 해설"
+  },
   {
     id: "marvel",
     icon: "🦸",
