@@ -238,8 +238,7 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
 .pintro h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em}
 .pintro .about{margin:0}
 .pfilter{display:flex; flex-direction:column; gap:8px; min-width:0}
-.pchips{display:flex; gap:6px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
-.pchips::-webkit-scrollbar{display:none}
+.pchips{display:flex; flex-wrap:wrap; gap:6px; padding:2px 2px 4px; min-width:0}
 .pchip{flex:none; border:none; border-radius:999px; padding:0 13px; min-height:40px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:650; white-space:nowrap; transition:background-color .15s ease-out, color .15s ease-out}
 .pchip:active{transform:scale(.97)}
 .pchip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
