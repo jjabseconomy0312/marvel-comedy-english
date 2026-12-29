@@ -231,6 +231,87 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
 .finfo .spkline{font-size:13px; font-weight:650; color:var(--body); line-height:1.4; min-width:0}
 .finfo .spkline b{font-weight:750; color:var(--text)}
 .finfo .spkline .en{display:block; font-size:11.5px; color:var(--quiet); font-weight:500}
+/* ---------- 추천채널 (picks) ---------- */
+#picksView{display:flex; flex-direction:column; gap:14px}
+#picksView[hidden]{display:none}
+.pintro{padding:14px 16px; gap:8px}
+.pintro h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.01em}
+.pintro .about{margin:0}
+.pfilter{display:flex; flex-direction:column; gap:8px; min-width:0}
+.pchips{display:flex; gap:6px; overflow-x:auto; padding:2px 2px 4px; scrollbar-width:none; -webkit-overflow-scrolling:touch; min-width:0}
+.pchips::-webkit-scrollbar{display:none}
+.pchip{flex:none; border:none; border-radius:999px; padding:0 13px; min-height:40px; background:var(--fill); color:var(--text); font-size:12.5px; font-weight:650; white-space:nowrap; transition:background-color .15s ease-out, color .15s ease-out}
+.pchip:active{transform:scale(.97)}
+.pchip[aria-pressed="true"]{background:var(--key); color:var(--on-key)}
+.psearch{width:100%; min-height:46px; border:1.5px solid var(--line); border-radius:14px; background:var(--card); color:var(--text); font-size:15px; padding:0 14px; font-family:inherit}
+.psearch::placeholder{color:var(--faint)}
+.psearch:focus{outline:2px solid var(--key); outline-offset:1px}
+.plist{display:flex; flex-direction:column; gap:12px; min-width:0}
+.pcard,.pchcard{background:var(--card); border-radius:18px; padding:14px 14px 12px; display:flex; flex-direction:column; gap:8px; min-width:0}
+.pbadges{display:flex; flex-wrap:wrap; gap:5px 6px; align-items:center}
+.pb{font-size:11.5px; font-weight:700; border-radius:999px; padding:4px 9px; background:var(--fill); color:var(--body); white-space:nowrap}
+.pb.tier-short{background:#E4F4E9; color:#18653A}
+.pb.tier-mid{background:#FFF1D6; color:#7E5300}
+.pb.tier-long{background:#E7EDFF; color:#2840A0}
+.pb.mood{background:var(--fill); color:var(--quiet)}
+.pb.acc{background:transparent; box-shadow:inset 0 0 0 1.2px var(--line); color:var(--quiet)}
+@media (prefers-color-scheme: dark){
+  .pb.tier-short{background:rgb(90 200 130 / .18); color:#9CE4B4}
+  .pb.tier-mid{background:rgb(255 190 80 / .18); color:#F3C56B}
+  .pb.tier-long{background:rgb(120 150 255 / .22); color:#B4C2FF}
+}
+.pktitle{margin:0; font-size:16px; font-weight:750; line-height:1.35; letter-spacing:-.01em; text-wrap:pretty}
+.pchName{margin:0; font-size:12.5px; color:var(--quiet); font-weight:600; line-height:1.4}
+.pquote{margin:0; font-size:14.5px; color:var(--text); line-height:1.5; font-weight:600}
+.pquote .pko{display:block; font-size:13px; color:var(--quiet); margin-top:3px; font-weight:500}
+.pactions{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+.pbtn{display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:46px; padding:0 14px; border-radius:13px; border:none; font-size:13.5px; font-weight:700; text-decoration:none; background:var(--fill); color:var(--text); cursor:pointer; white-space:nowrap; font-family:inherit; transition:transform .12s ease-out}
+.pbtn:active{transform:scale(.97)}
+.pbtn.primary{background:var(--key); color:var(--on-key); flex:1 1 auto}
+.pbtn.yt{background:#D7192D; color:#fff}
+.pbtn.doc{background:var(--fill); color:var(--text)}
+.pmodal{position:fixed; inset:0; z-index:80; display:flex; flex-direction:column; justify-content:flex-end}
+.pmodal[hidden]{display:none}
+.pmBack{position:absolute; inset:0; background:rgb(0 0 0 / .5)}
+.pmSheet{position:relative; width:100%; background:var(--ground); border-radius:22px 22px 0 0; max-height:93vh; overflow-y:auto; padding:0 14px calc(30px + env(safe-area-inset-bottom)); box-shadow:0 -10px 34px rgb(0 0 0 / .3); -webkit-overflow-scrolling:touch; overscroll-behavior:contain}
+.pmBar{display:flex; align-items:center; justify-content:space-between; gap:8px; position:sticky; top:0; background:var(--ground); padding:10px 0 8px; z-index:2; border-bottom:1px solid var(--line)}
+.pmCrumb{font-size:12px; color:var(--quiet); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.pmClose{flex:none; border:none; border-radius:12px; background:var(--fill); color:var(--text); min-height:44px; padding:0 14px; font-weight:700; font-size:13.5px}
+.pmBody{display:flex; flex-direction:column; gap:12px; padding-top:12px}
+.pembed{position:relative; border-radius:14px; overflow:hidden; background:#000; aspect-ratio:16/9}
+.pembed iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.psec{background:var(--card); border-radius:18px; padding:14px; display:flex; flex-direction:column; gap:8px}
+.psec h3{margin:0; font-size:14px; font-weight:800; letter-spacing:-.01em}
+.pqEn{margin:0; font-size:17px; line-height:1.45; font-weight:650; letter-spacing:-.005em}
+.pqKo{margin:0; font-size:14.5px; line-height:1.55; color:var(--body)}
+.pnuance{margin:0; font-size:14.5px; line-height:1.68; color:var(--body)}
+.pchaps{margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:3px; border-top:1px dashed var(--line); padding-top:8px}
+.pchaps li{font-size:12px; color:var(--quiet); font-weight:600}
+.pph{display:flex; flex-direction:column; gap:3px; padding:9px 0; border-top:1px dashed var(--line)}
+.pph:first-of-type{border-top:none; padding-top:0}
+.pphTop{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px}
+.pphTop b{font-size:15.5px; font-weight:750; color:var(--text)}
+.pphTop span{font-size:13px; color:var(--body); font-weight:600}
+.pphNote{margin:0; font-size:13px; color:var(--quiet); line-height:1.5}
+.pphEx{margin:0; font-size:13.5px; color:var(--text); line-height:1.5}
+.pphEx::before{content:"예) "; color:var(--faint); font-weight:600}
+.pqz{display:flex; flex-direction:column; gap:6px; padding-top:10px; border-top:1px dashed var(--line)}
+.pqz:first-of-type{border-top:none; padding-top:0}
+.pqzQ{margin:0 0 2px; font-size:14.5px; font-weight:700; line-height:1.5}
+.pqopt{display:flex; flex-direction:column; align-items:flex-start; gap:2px; width:100%; text-align:left; border:none; border-radius:12px; background:var(--fill); color:var(--text); min-height:46px; padding:10px 12px; font-size:14px; font-weight:600; line-height:1.45; font-family:inherit}
+.pqopt .pqmark{display:none}
+.pqopt.right{background:#E4F4E9; color:#124F2C; box-shadow:inset 0 0 0 1.5px #1C7A45}
+.pqopt.wrong{background:#FDE8E8; color:#7A1D1D; box-shadow:inset 0 0 0 1.5px #C0392B}
+.pqopt.dim{opacity:.62}
+@media (prefers-color-scheme: dark){
+  .pqopt.right{background:rgb(80 200 130 / .16); color:#C7F0D4; box-shadow:inset 0 0 0 1.5px #4CAF7A}
+  .pqopt.wrong{background:rgb(230 90 90 / .18); color:#FFC9C9; box-shadow:inset 0 0 0 1.5px #D9534F}
+}
+.pqopt.right .pqmark,.pqopt.wrong .pqmark{display:inline; font-weight:800}
+.pqopt.right .pqmark::before{content:"✓ "}
+.pqopt.wrong .pqmark::before{content:"✗ "}
+.pqwhy{font-size:12.5px; font-weight:500; color:var(--body); line-height:1.5; opacity:.95}
+.pdocus{margin:0; font-size:13px; color:var(--body); line-height:1.55}
 /* wide */
 @media (min-width:760px){
   html[data-wide] #app{max-width:760px; padding-top:24px; gap:18px}
@@ -245,6 +326,7 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
   html[data-wide] .fplayer{margin:0; border-radius:18px; overflow:hidden}
   html[data-wide] .fplayer video{max-height:74vh; width:auto; max-width:100%; margin:0 auto}
   html[data-wide] .fctrl{max-width:580px; margin:0 auto; width:100%}
+  html[data-wide] .pmSheet{max-width:720px; margin:0 auto; border-radius:22px 22px 0 0}
 }
 </style>
 </head>
@@ -367,6 +449,37 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
     <ol class="scriptlist" id="scriptList"></ol>
   </section>
   </div>
+
+  <section id="picksView" aria-label="추천채널" hidden>
+    <div class="card pintro">
+      <h2>📺 영어 유튜브 추천채널</h2>
+      <p class="about">커뮤니티의 「영어 관련 유튜브 추천」 글(2023)에서 고른 채널과 영상 12편입니다. 영상은 유튜브 원본으로 연결하고, 핵심 대사 · 뉘앙스 해설 · 실전 표현 · 체크 퀴즈는 직접 정리했습니다.</p>
+      <p class="about" id="pEmbedNote"></p>
+    </div>
+
+    <div class="pfilter">
+      <div class="pchips" id="pTierFilter" role="group" aria-label="길이 필터"></div>
+      <div class="pchips" id="pMoodFilter" role="group" aria-label="분위기 필터"></div>
+      <input id="pSearch" class="psearch" type="search" placeholder="검색 — 채널 · 제목 · 표현 (예: Google, there, 자책)" autocomplete="off" aria-label="추천채널 검색">
+    </div>
+
+    <div class="sechead"><h2>영상 카드</h2><span class="count" id="pCount"></span></div>
+    <div class="plist" id="pList"></div>
+
+    <div class="sechead" style="margin-top:6px"><h2>채널 한눈에 보기</h2><span class="count">추천 글에 오른 채널 전체</span></div>
+    <div class="plist" id="pChannels"></div>
+  </section>
+
+  <div id="pModal" class="pmodal" hidden>
+    <div class="pmBack" id="pmBack"></div>
+    <div class="pmSheet" id="pmSheet" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <div class="pmBar">
+        <span class="pmCrumb" id="pmCrumb"></span>
+        <button type="button" class="pmClose" id="pmClose">✕ 닫기</button>
+      </div>
+      <div class="pmBody" id="pmBody"></div>
+    </div>
+  </div>
 </div>
 
 <script src="data.js"></script>
@@ -382,6 +495,7 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
 <script src="data/ep_sTjHLlBknwM.js"></script>
 <script src="data/ep_v4JhrYRlh_o.js"></script>
 <script src="data/ep_zfyU30zrHHI.js"></script>
+<script src="data/picks.js"></script>
 <script>
 (function(){
   "use strict";
@@ -397,6 +511,7 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
   /* 유명인터뷰: 해외 명사 유튜브 쇼츠(data/famous.js). 마블·코미디(EPS)와 따로 관리한다. */
   var FAMOUS_ID = "famous";
   var FAMOUS = (window.CE_FAMOUS || []).slice();
+  var PICKS_ID = "picks";
   var curGenre = localStorage.getItem("ce.genre") || GENRES[0].id;
   if (!GENRES.some(function(g){ return g.id === curGenre; })) curGenre = GENRES[0].id;
   // 유명인터뷰 탭이 새 첫 탭으로 생기면서, 업데이트 후 처음 한 번은 예전 저장 탭과 무관하게 유명인터뷰로 연다.
@@ -499,6 +614,12 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
     try { localStorage.setItem("ce.genre", id); } catch(e){}
     renderGenres();
     applyGenreView();
+    if (id === PICKS_ID) {
+      video.pause(); fVideo.pause();
+      $("#whoLabel").textContent = "추천채널";
+      pRenderAll();
+      return;
+    }
     if (id === FAMOUS_ID) {
       video.pause();
       $("#whoLabel").textContent = "유명인터뷰";
@@ -514,8 +635,10 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
   }
   function applyGenreView(){
     var fam = curGenre === FAMOUS_ID;
+    var pk = curGenre === PICKS_ID;
     $("#famousView").hidden = !fam;
-    $("#legacyView").hidden = fam;
+    $("#legacyView").hidden = (fam || pk);
+    $("#picksView").hidden = !pk;
   }
 
   /* ================= 유명인터뷰 (세로 9:16 쇼츠) ================= */
@@ -1079,12 +1202,283 @@ input[type=range]#seek::-moz-range-thumb{width:18px; height:18px; border-radius:
     }
   });
 
+  /* ================= 추천채널 (picks) ================= */
+  var PICKS = window.CE_PICKS || { channels: [], videos: [] };
+  var PVID = PICKS.videos || [];
+  var PCH = PICKS.channels || [];
+  var PCH_LABEL = { accurateenglish: "AccurateEnglish", science: "Veritasium", npr: "NPR", sprouht: "Sprouht", bigthink: "Big Think", penguinbooksuk: "Penguin Books UK", pursuitofwonder: "Pursuit of Wonder", dwdocumentary: "DW Documentary", wiredmkbhd: "WIRED" };
+  var PMOODS = ["재미·유머", "인생 통찰", "과학·지식", "발음·뉘앙스"];
+  var PTIERS = [["all", "전체 길이"], ["short", "1분 핵심"], ["mid", "3~5분 중편"], ["long", "10분+ 롱텀"]];
+  var pTier = "all", pMood = "all", pQuery = "";
+  var pAsked = {};
+  var pOpenId = null;
+  var CAN_EMBED = (location.hostname === "jjabseconomy0312.github.io") || /[?&]embed=1/.test(location.search);
+
+  function pChannelById(id){ for (var i = 0; i < PCH.length; i++) if (PCH[i].id === id) return PCH[i]; return null; }
+  function pVideoById(id){ for (var i = 0; i < PVID.length; i++) if (PVID[i].id === id) return PVID[i]; return null; }
+  function pChannelName(v){ return PCH_LABEL[v.channelId] || (pChannelById(v.channelId) || {}).name || ""; }
+  function pChannelUrl(v){ var c = pChannelById(v.channelId); return (c && c.links && c.links[0]) ? c.links[0].url : ""; }
+  function pTierLabel(t){ for (var i = 0; i < PTIERS.length; i++) if (PTIERS[i][0] === t) return PTIERS[i][1]; return t; }
+  function pWatchUrl(v){ return "https://www.youtube.com/watch?v=" + v.id + (v.start > 0 ? "&t=" + v.start + "s" : ""); }
+  function pEmbedUrl(v){ return "https://www.youtube.com/embed/" + v.id + "?start=" + (v.start || 0) + "&end=" + (v.end || v.len) + "&rel=0&modestbranding=1&playsinline=1"; }
+  function pBadges(v){
+    return '<div class="pbadges">' +
+      '<span class="pb tier-' + esc(v.tier) + '">' + esc(pTierLabel(v.tier)) + '</span>' +
+      (v.mood || []).map(function(m){ return '<span class="pb mood">' + esc(m) + '</span>'; }).join("") +
+      (v.accent ? '<span class="pb acc">' + esc(v.accent) + '</span>' : "") +
+      '<span class="pb">' + esc(fmtDur(v.len)) + '</span>' +
+      '</div>';
+  }
+
+  function pRenderFilters(){
+    var t = $("#pTierFilter");
+    if (!t) return;
+    t.innerHTML = "";
+    PTIERS.forEach(function(it){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pchip";
+      b.setAttribute("data-tier", it[0]);
+      b.setAttribute("aria-pressed", pTier === it[0] ? "true" : "false");
+      b.textContent = it[1];
+      b.addEventListener("click", function(){ pTier = it[0]; pRenderFilters(); pRenderList(); });
+      t.appendChild(b);
+    });
+    var m = $("#pMoodFilter");
+    if (!m) return;
+    m.innerHTML = "";
+    [["all", "전체 분위기"]].concat(PMOODS.map(function(x){ return [x, x]; })).forEach(function(it){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pchip";
+      b.setAttribute("data-mood", it[0]);
+      b.setAttribute("aria-pressed", pMood === it[0] ? "true" : "false");
+      b.textContent = it[1];
+      b.addEventListener("click", function(){ pMood = it[0]; pRenderFilters(); pRenderList(); });
+      m.appendChild(b);
+    });
+  }
+
+  function pMatches(v){
+    if (pTier !== "all" && v.tier !== pTier) return false;
+    if (pMood !== "all" && (v.mood || []).indexOf(pMood) < 0) return false;
+    if (pQuery) {
+      var q = pQuery.toLowerCase();
+      var hay = [v.title, v.koTitle, pChannelName(v), v.quote.en, v.quote.ko, v.nuance].join(" ") + " " +
+        (v.phrases || []).map(function(ph){ return ph.expr + " " + ph.mean + " " + ph.note + " " + ph.ex; }).join(" ");
+      if (hay.toLowerCase().indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+
+  function pCard(v){
+    var el = document.createElement("article");
+    el.className = "pcard";
+    el.setAttribute("data-id", v.id);
+    var watch = pWatchUrl(v);
+    el.innerHTML = pBadges(v) +
+      '<h3 class="pktitle">' + esc(v.koTitle) + '</h3>' +
+      '<p class="pchName">' + esc(pChannelName(v)) + ' · ' + esc(v.title) + '</p>' +
+      '<p class="pquote">“' + esc(v.quote.en) + '”<span class="pko">' + esc(v.quote.ko) + '</span></p>' +
+      (v.highlight ? '<p class="pchName">' + esc(v.highlight) + '</p>' : "") +
+      '<div class="pactions">' +
+        '<a class="pbtn yt" href="' + esc(watch) + '" target="_blank" rel="noopener noreferrer">📺 유튜브 원본 보기</a>' +
+        (v.official
+          ? '<a class="pbtn doc" href="' + esc(v.official.url) + '" target="_blank" rel="noopener noreferrer">' + esc(v.official.label) + '</a>'
+          : '<button type="button" class="pbtn doc" data-act="doc">📄 원문(스크립트) 보기</button>') +
+        '<button type="button" class="pbtn primary" data-act="open">학습 카드 열기</button>' +
+      '</div>';
+    el.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("button[data-act]") : null;
+      if (!b) return;
+      if (b.getAttribute("data-act") === "open") pOpenModal(v.id, null);
+      else if (b.getAttribute("data-act") === "doc") pOpenModal(v.id, "doc");
+    });
+    return el;
+  }
+
+  function pRenderList(){
+    var box = $("#pList");
+    if (!box) return;
+    box.innerHTML = "";
+    var list = PVID.filter(pMatches);
+    $("#pCount").textContent = list.length + " / " + PVID.length + "편";
+    if (!list.length) {
+      box.innerHTML = '<p class="about" style="padding:8px 4px">조건에 맞는 영상이 없어요. 필터를 바꾸거나 검색어를 지워 보세요.</p>';
+      return;
+    }
+    list.forEach(function(v){ box.appendChild(pCard(v)); });
+  }
+
+  function pRenderChannels(){
+    var box = $("#pChannels");
+    if (!box) return;
+    box.innerHTML = "";
+    PCH.forEach(function(c){
+      var el = document.createElement("div");
+      el.className = "pchcard";
+      el.innerHTML = '<div class="pbadges"><span class="pb">' + esc(c.group) + '</span></div>' +
+        '<h3 class="pktitle" style="font-size:15px">' + esc(c.icon + " " + c.name) + '</h3>' +
+        '<p class="about">' + esc(c.summary) + '</p>' +
+        '<div class="pactions">' + (c.links || []).map(function(l){
+          return '<a class="pbtn doc" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">▶ ' + esc(l.name) + ' ↗</a>';
+        }).join("") + '</div>';
+      box.appendChild(el);
+    });
+  }
+
+  function pPaintQuiz(v){
+    var body = $("#pmBody");
+    if (!body || !v) return;
+    v.quiz.forEach(function(q, qi){
+      var ans = pAsked[v.id + "#" + qi];
+      var wrap = body.querySelector('.pqz[data-q="' + qi + '"]');
+      if (!wrap) return;
+      q.opts.forEach(function(o, oi){
+        var b = wrap.querySelector('.pqopt[data-o="' + oi + '"]');
+        if (!b) return;
+        b.classList.remove("right", "wrong", "dim");
+        var mark = b.querySelector(".pqmark");
+        var old = b.querySelector(".pqwhy");
+        if (old) old.parentNode.removeChild(old);
+        if (ans === undefined) { if (mark) mark.textContent = ""; return; }
+        if (o.ok) { b.classList.add("right"); if (mark) mark.textContent = ""; }
+        else if (oi === ans) { b.classList.add("wrong"); if (mark) mark.textContent = ""; }
+        else { b.classList.add("dim"); }
+        if (oi === ans || o.ok) {
+          var s = document.createElement("span");
+          s.className = "pqwhy";
+          s.textContent = o.why;
+          b.appendChild(s);
+        }
+      });
+    });
+  }
+
+  function pSetModal(on){
+    var m = $("#pModal");
+    if (!m) return;
+    m.hidden = !on;
+    try { document.documentElement.style.overflow = on ? "hidden" : ""; } catch(e){}
+    if (on) { var s = $("#pmSheet"); if (s) s.scrollTop = 0; }
+  }
+  function pCloseModal(){ pSetModal(false); pOpenId = null; }
+
+  function pOpenModal(id, focus){
+    var v = pVideoById(id);
+    if (!v) return;
+    pOpenId = id;
+    var ch = pChannelById(v.channelId);
+    var watch = pWatchUrl(v);
+    var html = pBadges(v) +
+      '<h2 class="pktitle" id="pmTitle" style="font-size:19px">' + esc(v.koTitle) + '</h2>' +
+      '<p class="pchName">' + esc(pChannelName(v)) + ' · ' + esc(v.title) + '</p>' +
+      (v.highlight ? '<p class="pchName">' + esc(v.highlight) + '</p>' : "");
+    if (CAN_EMBED) {
+      html += '<div class="pembed"><iframe src="' + esc(pEmbedUrl(v)) + '" title="' + esc(v.title) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    }
+    html += '<div class="pactions">' +
+      '<a class="pbtn yt" href="' + esc(watch) + '" target="_blank" rel="noopener noreferrer">📺 유튜브 원본 보기</a>' +
+      (v.official
+        ? '<a class="pbtn doc" href="' + esc(v.official.url) + '" target="_blank" rel="noopener noreferrer">' + esc(v.official.label) + '</a>'
+        : '') +
+      '</div>';
+    if (v.official) {
+      html += '<div class="psec" id="pDoc"><h3>📄 원문(스크립트) 보기</h3>' +
+        '<p class="pdocus">' + esc(v.official.note) + ' — 새 탭에서 열립니다.</p>' +
+        '<p class="pdocus">유튜브에서 직접 보려면: 유튜브 앱/웹 → 영상 설명 ‘더보기’ → ‘스크립트 표시’</p>' +
+        '<a class="pbtn doc" href="' + esc(watch) + '" target="_blank" rel="noopener noreferrer">📺 유튜브에서 스크립트 열기</a></div>';
+    } else {
+      html += '<div class="psec" id="pDoc"><h3>📄 원문(스크립트) 보기</h3>' +
+        '<p class="pdocus">이 영상은 별도 웹 스크립트 페이지가 없어요. <b>원문 확인: 유튜브 앱/웹 → 영상 설명 ‘더보기’ → ‘스크립트 표시’</b></p>' +
+        '<a class="pbtn doc" href="' + esc(watch) + '" target="_blank" rel="noopener noreferrer">📺 유튜브에서 스크립트 열기</a></div>';
+    }
+    html += '<div class="psec"><h3>💬 핵심 대사</h3>' +
+      '<p class="pqEn">“' + esc(v.quote.en) + '”</p>' +
+      '<p class="pqKo">' + esc(v.quote.ko) + '</p></div>';
+    html += '<div class="psec"><h3>🧭 뉘앙스 해설</h3>' +
+      '<p class="pnuance">' + esc(v.nuance) + '</p>' +
+      (v.chapters ? '<ul class="pchaps">' + v.chapters.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join("") + '</ul>' : "") +
+      '</div>';
+    html += '<div class="psec"><h3>🗂 실전 표현 ' + v.phrases.length + '</h3>' +
+      v.phrases.map(function(ph){
+        return '<div class="pph"><div class="pphTop"><b>' + esc(ph.expr) + '</b><span>' + esc(ph.mean) + '</span></div>' +
+          '<p class="pphNote">' + esc(ph.note) + '</p><p class="pphEx">' + esc(ph.ex) + '</p></div>';
+      }).join("") + '</div>';
+    html += '<div class="psec"><h3>✅ 체크 퀴즈</h3>' +
+      v.quiz.map(function(q, qi){
+        return '<div class="pqz" data-q="' + qi + '"><p class="pqzQ">Q' + (qi + 1) + '. ' + esc(q.q) + '</p>' +
+          q.opts.map(function(o, oi){
+            return '<button type="button" class="pqopt" data-q="' + qi + '" data-o="' + oi + '"><span class="pqmark"></span>' + esc(o.t) + '</button>';
+          }).join("") + '</div>';
+      }).join("") + '</div>';
+    if (ch) {
+      html += '<div class="psec"><h3>' + esc(ch.icon + " " + ch.name) + '</h3>' +
+        '<p class="pdocus">' + esc(ch.summary) + '</p>' +
+        '<div class="pactions">' + (ch.links || []).map(function(l){
+          return '<a class="pbtn doc" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">유튜브 채널 바로가기 · ' + esc(l.name) + ' ↗</a>';
+        }).join("") + '</div></div>';
+    }
+    if (!CAN_EMBED) {
+      html += '<div class="psec"><h3>🎬 영상으로 보기</h3>' +
+        '<p class="pdocus">이 미니앱 화면은 글·링크 전용이라 영상을 담지 않았어요(용량 절약). 위의 📺 유튜브 원본 보기로 바로 보거나, GitHub 웹판에서 임베드로 볼 수 있어요.</p>' +
+        '<a class="pbtn primary" href="https://jjabseconomy0312.github.io/marvel-comedy-english/#pick=' + encodeURIComponent(v.id) + '" target="_blank" rel="noopener noreferrer">GitHub 웹판에서 영상으로 보기 ↗</a></div>';
+    }
+    $("#pmBody").innerHTML = html;
+    $("#pmCrumb").textContent = pChannelName(v) + " · " + pTierLabel(v.tier);
+    pSetModal(true);
+    pPaintQuiz(v);
+    if (focus === "doc") { try { var d = $("#pDoc"); if (d) d.scrollIntoView({ block: "start" }); } catch(e){} }
+  }
+
+  function pRenderAll(){
+    var note = $("#pEmbedNote");
+    if (note) note.textContent = CAN_EMBED
+      ? "영상은 카드에서 ‘학습 카드 열기’를 누르면 바로 임베드로 재생됩니다. 📺 유튜브 원본 보기 · 📄 원문(스크립트) 보기도 카드에 있습니다."
+      : "이 미니앱 화면은 글·링크 전용(용량 절약)이라 영상을 임베드하지 않았어요. 카드의 📺 유튜브 원본 보기로 바로 보거나, GitHub 웹판에서 임베드로 볼 수 있어요.";
+    pRenderFilters();
+    pRenderList();
+    pRenderChannels();
+  }
+
+  $("#pSearch").addEventListener("input", function(){ pQuery = this.value.trim(); pRenderList(); });
+  $("#pmBack").addEventListener("click", function(){ pCloseModal(); });
+  $("#pmClose").addEventListener("click", function(){ pCloseModal(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !$("#pModal").hidden) pCloseModal(); });
+  window.addEventListener("hashchange", function(){
+    var m = /^#pick=(.+)$/.exec(location.hash || "");
+    if (!m) return;
+    var id = decodeURIComponent(m[1]);
+    if (curGenre !== PICKS_ID) {
+      curGenre = PICKS_ID;
+      try { localStorage.setItem("ce.genre", PICKS_ID); } catch(e){}
+      video.pause(); fVideo.pause();
+      $("#whoLabel").textContent = "추천채널";
+      applyGenreView(); renderGenres(); pRenderAll();
+    }
+    pOpenModal(id, null);
+  });
+  $("#pmBody").addEventListener("click", function(e){
+    var b = e.target.closest ? e.target.closest(".pqopt") : null;
+    if (!b || !pOpenId) return;
+    var qi = parseInt(b.getAttribute("data-q"), 10), oi = parseInt(b.getAttribute("data-o"), 10);
+    pAsked[pOpenId + "#" + qi] = oi;
+    pPaintQuiz(pVideoById(pOpenId));
+  });
+
   /* ---------- init ---------- */
   renderMode();
   syncButtons();
   renderGenres();
   applyGenreView();
-  if (curGenre === FAMOUS_ID && FAMOUS.length) {
+  var hashPick = null;
+  try { var hm = /^#pick=(.+)$/.exec(location.hash || ""); if (hm) hashPick = decodeURIComponent(hm[1]); } catch(e){}
+  if (hashPick) { curGenre = PICKS_ID; try { localStorage.setItem("ce.genre", PICKS_ID); } catch(e){} }
+  if (curGenre === PICKS_ID) {
+    $("#whoLabel").textContent = "추천채널";
+    applyGenreView();
+    renderGenres();
+    pRenderAll();
+    if (hashPick) pOpenModal(hashPick, null);
+  } else if (curGenre === FAMOUS_ID && FAMOUS.length) {
     renderFamousList();
     var savedF = null;
     try { savedF = localStorage.getItem("ce.fcur"); } catch(e){}
